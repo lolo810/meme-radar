@@ -1,0 +1,20 @@
+name = "meme-radar"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# KV：先执行  npx wrangler kv namespace create MEME_KV
+# 把输出的 id 填到下面（preview_id 可填同一个）
+[[kv_namespaces]]
+binding = "MEME_KV"
+id = "REPLACE_WITH_KV_ID"
+preview_id = "REPLACE_WITH_KV_ID"
+
+# 定时抓取：UTC 01:00 / 13:00 = 北京时间 09:00 / 21:00
+[triggers]
+crons = ["0 1 * * *", "0 13 * * *"]
+
+# 非敏感变量可放这里；密钥一律用 wrangler secret put，不要写进文件
+# [vars]
+# LLM_BASE_URL = "https://api.deepseek.com/v1"
+# LLM_MODEL = "deepseek-chat"
