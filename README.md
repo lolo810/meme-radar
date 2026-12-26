@@ -82,6 +82,8 @@ npx wrangler deploy
 Issue、PR 都欢迎，尤其是：新数据源、判定标准改进、前端体验。
 提 PR 前请确保 `node --check src/worker.js` 通过，且不要把任何密钥写进代码——密钥一律走 `wrangler secret`。
 
+Search powered by [Exa](https://exa.ai) — Meme Radar is applying for Exa for Open Source sponsorship.
+
 ## 许可
 
 [MIT](LICENSE)
